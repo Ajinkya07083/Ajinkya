@@ -1,0 +1,101 @@
+{
+  "entities": {
+    "BusinessProfile": {
+      "title": "Business Profile",
+      "description": "Information about a business collected via questionnaire.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "businessName": { "type": "string" },
+        "operatingCountry": { "type": "string" },
+        "targetCountry": { "type": "string" },
+        "website": { "type": "string" },
+        "registrationStatus": { "type": "string", "enum": ["Yes", "No", "In process"] },
+        "establishedYear": { "type": "number" },
+        "legalStructure": { "type": "string" },
+        "description": { "type": "string" },
+        "products": { "type": "string" },
+        "industry": { "type": "string" },
+        "problemSolved": { "type": "string" },
+        "targetCustomers": { "type": "string" },
+        "businessModel": { "type": "string", "enum": ["B2B", "B2C", "Both"] },
+        "stage": { "type": "string" },
+        "generatingRevenue": { "type": "boolean" },
+        "employeeCount": { "type": "number" },
+        "revenueRange": { "type": "string" },
+        "planningToHire": { "type": "boolean" },
+        "planningGlobalExpansion": { "type": "boolean" },
+        "previousFunding": { "type": "string" },
+        "fundingTypesSought": { "type": "array", "items": { "type": "string" } },
+        "fundingAmount": { "type": "string" },
+        "profitable": { "type": "boolean" },
+        "hasInvestors": { "boolean": "boolean" },
+        "openToEquity": { "type": "boolean" },
+        "usesAI": { "type": "boolean" },
+        "innovativeProduct": { "type": "boolean" },
+        "conductsRD": { "type": "boolean" },
+        "ipOwned": { "type": "array", "items": { "type": "string" } },
+        "digitalTransformation": { "type": "boolean" },
+        "sustainabilityGoals": { "type": "boolean" },
+        "socialImpact": { "type": "boolean" },
+        "ownershipDiversity": { "type": "string" },
+        "greenInitiatives": { "type": "boolean" },
+        "hiringChallenges": { "type": "boolean" },
+        "interestInTraining": { "type": "boolean" },
+        "internshipSupport": { "type": "boolean" },
+        "immigrantWorkerPrograms": { "type": "boolean" },
+        "location": { "type": "string" },
+        "plannedRelocation": { "type": "boolean" },
+        "exportAssistance": { "type": "boolean" },
+        "importExportSupport": { "type": "boolean" },
+        "requiresCertification": { "type": "boolean" },
+        "legalComplianceNeeds": { "type": "boolean" },
+        "taxRegNeeds": { "type": "boolean" },
+        "regulatedIndustry": { "type": "boolean" },
+        "goals12Months": { "type": "string" },
+        "biggestChallenges": { "type": "string" },
+        "impactSupportType": { "type": "string" },
+        "additionalInfo": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessName", "operatingCountry", "targetCountry"]
+    },
+    "RecommendationSet": {
+      "title": "Recommendation Set",
+      "description": "AI-generated recommendations for a business.",
+      "type": "object",
+      "properties": {
+        "profileId": { "type": "string" },
+        "summary": { "type": "string" },
+        "recommendations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "type": { "type": "string" },
+              "description": { "type": "string" },
+              "eligibilityScore": { "type": "number" },
+              "requiredDocuments": { "type": "array", "items": { "type": "string" } },
+              "link": { "type": "string" },
+              "deadline": { "type": "string" },
+              "fundingAmount": { "type": "string" }
+            }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "profiles": {
+      "schema": "BusinessProfile",
+      "description": "Collection of business profiles."
+    },
+    "recommendations": {
+      "schema": "RecommendationSet",
+      "description": "Collection of AI findings."
+    }
+  }
+}
